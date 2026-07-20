@@ -8,10 +8,6 @@ const dataDirectory = path.join(process.cwd(), '.local-data');
 const dataFile = path.join(dataDirectory, 'content-admin.json');
 
 async function readStore(): Promise<ContentAdminStore> {
-  if (process.env.CONTENT_ADMIN_STORAGE && process.env.CONTENT_ADMIN_STORAGE !== 'local') {
-    throw new Error('目前基本架構只啟用 local 儲存；上線前請接上 PostgreSQL adapter。');
-  }
-
   try {
     return JSON.parse(await fs.readFile(dataFile, 'utf8')) as ContentAdminStore;
   } catch (error) {
@@ -35,11 +31,11 @@ function escapeHtml(value: string): string {
   })[character] || character);
 }
 
-function slugify(topic: ContentTopic): string {
+export function slugify(topic: ContentTopic): string {
   return `${topic.category === '兒童成長' ? 'child-growth' : 'rehab'}-${Date.now().toString(36)}`;
 }
 
-function buildArticleVersion(topic: ContentTopic, version = 1, changeRequest?: string): ArticleVersion {
+export function buildArticleVersion(topic: ContentTopic, version = 1, changeRequest?: string): ArticleVersion {
   const title = topic.title;
   const keywords = topic.longTailKeywords;
   const editorNote = changeRequest
@@ -97,10 +93,16 @@ function buildArticleVersion(topic: ContentTopic, version = 1, changeRequest?: s
 }
 
 export async function listTopics(): Promise<ContentTopic[]> {
+  if (process.env.CONTENT_ADMIN_STORAGE === 'postgres') {
+    return (await import('./postgres-repository')).listPostgresTopics();
+  }
   return (await readStore()).topics.sort((a, b) => b.score.total - a.score.total);
 }
 
 export async function updateTopicStatus(id: string, status: TopicStatus): Promise<ContentTopic | null> {
+  if (process.env.CONTENT_ADMIN_STORAGE === 'postgres') {
+    return (await import('./postgres-repository')).updatePostgresTopicStatus(id, status);
+  }
   const store = await readStore();
   const topic = store.topics.find((item) => item.id === id);
   if (!topic) return null;
@@ -111,6 +113,9 @@ export async function updateTopicStatus(id: string, status: TopicStatus): Promis
 }
 
 export async function generateArticle(topicId: string): Promise<GeneratedArticle | null> {
+  if (process.env.CONTENT_ADMIN_STORAGE === 'postgres') {
+    return (await import('./postgres-repository')).generatePostgresArticle(topicId);
+  }
   const store = await readStore();
   const topic = store.topics.find((item) => item.id === topicId);
   if (!topic) return null;
@@ -130,10 +135,16 @@ export async function generateArticle(topicId: string): Promise<GeneratedArticle
 }
 
 export async function getArticle(id: string): Promise<GeneratedArticle | null> {
+  if (process.env.CONTENT_ADMIN_STORAGE === 'postgres') {
+    return (await import('./postgres-repository')).getPostgresArticle(id);
+  }
   return (await readStore()).articles.find((item) => item.id === id) || null;
 }
 
 export async function createRevision(id: string, changeRequest: string): Promise<GeneratedArticle | null> {
+  if (process.env.CONTENT_ADMIN_STORAGE === 'postgres') {
+    return (await import('./postgres-repository')).createPostgresRevision(id, changeRequest);
+  }
   const store = await readStore();
   const article = store.articles.find((item) => item.id === id);
   const topic = article && store.topics.find((item) => item.id === article.topicId);
@@ -148,6 +159,9 @@ export async function createRevision(id: string, changeRequest: string): Promise
 }
 
 export async function approveArticle(id: string): Promise<GeneratedArticle | null> {
+  if (process.env.CONTENT_ADMIN_STORAGE === 'postgres') {
+    return (await import('./postgres-repository')).approvePostgresArticle(id);
+  }
   const store = await readStore();
   const article = store.articles.find((item) => item.id === id);
   if (!article) return null;

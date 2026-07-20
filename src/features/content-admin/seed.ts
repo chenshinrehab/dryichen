@@ -3,7 +3,7 @@ import type { ContentAdminStore, ContentTopic } from './types';
 
 const now = '2026-07-20T00:00:00.000Z';
 
-const topics: ContentTopic[] = [
+export const seedTopics: ContentTopic[] = [
   {
     id: 'topic-knee-prp-return-sport',
     title: '膝關節 PRP 後多久可以恢復運動？',
@@ -49,5 +49,5 @@ const topics: ContentTopic[] = [
 ];
 
 export function createSeedStore(): ContentAdminStore {
-  return { topics, articles: [] };
+  return { topics: seedTopics, articles: [] };
 }
