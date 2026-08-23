@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     other: {
       'geo.position': '24.783331;121.017094',
       'geo.region': 'TW-Hsinchu',
-      'geo.placename': 'Zhubei',
+      'geo.placename': '新竹市東區',
     },
   }
 }
@@ -143,8 +143,8 @@ export default async function NewsDetailPage({ params }: PageProps) {
     'image': [post.coverImage || `${SITE_URL}/images/main/a.webp`],
     'description': post.summary,
     'keywords': post.keywords,
-    'datePublished': '2026-01-25',
-    'dateModified': post.date || '2026-02-25',
+    'datePublished': post.date,
+    'dateModified': post.lastModified || post.date,
     'articleSection': postCategory,
   };
 

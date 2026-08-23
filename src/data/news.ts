@@ -2,6 +2,7 @@
 // 1. 引入分開的資料檔
 // ==========================================
 import { articlesData } from './articles';
+import { featuredArticlesData } from './featuredArticles';
 import { noticesData } from './notices';
 
 // ==========================================
@@ -29,7 +30,7 @@ export interface NewsPost {
 // 3. 合併資料 (Source of Truth)
 // ==========================================
 // 將文章與公告合併，這樣動態路由 id 搜尋時才能兩個都找得到
-const fullNewsData: NewsPost[] = [...articlesData, ...noticesData];
+const fullNewsData: NewsPost[] = [...featuredArticlesData, ...articlesData, ...noticesData];
 
 // ==========================================
 // 4. 自動化列表 (去除 contentHtml 以瘦身)
