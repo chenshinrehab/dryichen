@@ -33,9 +33,11 @@ export default function CalculatorPage() {
         "name": "BMI與基礎代謝率(BMR)計算機",
         "description": "提供成人BMI數值計算、體位判定與基礎代謝率分析，作為體重管理之參考。",
         "author": {
-          "@type": "Physician",
+          "@type": "Person",
+          "@id": "https://www.dryichen.com.tw/about/doctors#dr-yichen",
           "name": "林羿辰醫師",
-          "url": "https://www.dryichen.com.tw/",
+          "url": "https://www.dryichen.com.tw/about/doctors",
+          "jobTitle": "復健科專科醫師、宸新復健科診所院長",
           "affiliation": {
             "@type": "MedicalOrganization",
             "name": "新竹宸新復健科診所",

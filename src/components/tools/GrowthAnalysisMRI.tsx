@@ -151,7 +151,7 @@ export default function GrowthAnalysisMRI() {
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
     "featureList": "台灣兒童身高體重常模比對, 生長遲緩篩檢, 性早熟風險評估",
-    "author": { "@type": "Physician", "name": "林羿辰醫師" },
+    "author": { "@type": "Person", "@id": "https://www.dryichen.com.tw/about/doctors#dr-yichen", "name": "林羿辰醫師", "url": "https://www.dryichen.com.tw/about/doctors", "jobTitle": "復健科專科醫師、宸新復健科診所院長" },
     "description": "輸入兒童年齡、身高與體重，立即比對台灣最新兒童生長曲線，計算生長百分位(PR值)，評估發育狀況。"
   };
   // ==================================

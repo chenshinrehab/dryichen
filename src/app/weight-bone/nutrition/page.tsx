@@ -24,8 +24,11 @@ export default function NutritionPage() {
         "@type": "MedicalWebPage",
         "name": "兒童長高營養指南",
         "author": {
-        "@type": "Physician",
+        "@type": "Person",
+        "@id": "https://www.dryichen.com.tw/about/doctors#dr-yichen",
         "name": "林羿辰醫師",
+        "url": "https://www.dryichen.com.tw/about/doctors",
+        "jobTitle": "復健科專科醫師、宸新復健科診所院長",
         "affiliation": {
           "@type": "MedicalOrganization",
           "name": "新竹宸新復健科診所",

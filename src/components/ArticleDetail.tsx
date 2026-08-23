@@ -31,9 +31,15 @@ interface ArticleDetailProps {
   currentUrl: string;
   layoutStyle: 'hero' | 'standard';
   relatedCases?: CaseStudy[];
+  canonicalNotice?: {
+    label: string;
+    description: string;
+    href: string;
+    linkLabel: string;
+  };
 }
 
-export default function ArticleDetail({ data, backLink, currentUrl, layoutStyle, relatedCases }: ArticleDetailProps) {
+export default function ArticleDetail({ data, backLink, currentUrl, layoutStyle, relatedCases, canonicalNotice }: ArticleDetailProps) {
   const qrCodeApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&bgcolor=ffffff&data=${encodeURIComponent(currentUrl)}`;
 
   // 取得今天的日期作為最終備案 (ISO 格式: YYYY-MM-DD)
@@ -65,6 +71,18 @@ export default function ArticleDetail({ data, backLink, currentUrl, layoutStyle,
                 {backLink.label}
               </Link>
             </div>
+
+            {canonicalNotice && (
+              <aside className="mb-5 rounded-xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 text-sm leading-relaxed text-amber-50" aria-label={canonicalNotice.label}>
+                <p className="font-bold text-amber-300">{canonicalNotice.label}</p>
+                <p className="mt-1">
+                  {canonicalNotice.description}{' '}
+                  <Link href={canonicalNotice.href} className="font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200">
+                    {canonicalNotice.linkLabel}
+                  </Link>
+                </p>
+              </aside>
+            )}
             
             <div className="bg-slate-800/80 backdrop-blur border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
               

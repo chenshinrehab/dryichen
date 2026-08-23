@@ -62,15 +62,14 @@ export default function DoctorsPage() {
     'name': '林羿辰 醫師介紹 | 宸新復健科診所院長',
     'description': '新竹宸新復健科院長林羿辰醫師，台大雙專科背景，專精復健醫學、骨質疏鬆症、超音波導引 PRP 注射與各種運動傷害精準治療。',
     'datePublished': '2026-01-25',
-    'dateModified': '2026-03-04',
+    'dateModified': '2026-08-23',
     
     // 1. 作者區塊 (Author)：醫療 SEO 的權威核心
-    // ✨ 修正：使用陣列同時標註為 Person 與 Physician，兼容職稱與專業背景
     'author': {
-      '@type': ['Person', 'Physician'],
+      '@type': 'Person',
       '@id': `${SITE_URL}/about/doctors/#dr-yichen`,
-      'name': '林羿辰 醫師',
-      'jobTitle': '院長',
+      'name': '林羿辰醫師',
+      'jobTitle': '復健科專科醫師、宸新復健科診所院長',
       'url': `${SITE_URL}/about/doctors`,
       'image': `${SITE_URL}/images/main/a.webp`,
       'gender': 'http://schema.org/Male',
@@ -81,11 +80,26 @@ export default function DoctorsPage() {
         'name': '國立台灣大學醫學系'
       },
       
-      // 醫師實體唯一識別連結 (SameAs)：修正 URL 編碼確保 100% 爬取成功
+      // 僅保留可直接辨識個人身分的官方資料頁；會員名冊為共用搜尋頁，不可作為 sameAs。
       'sameAs': [
-        'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-        'https://www.pmr.org.tw/associator/associator-all.asp?w/',
-        'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
+        'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D'
+      ],
+      'memberOf': {
+        '@type': 'Organization',
+        'name': '台灣復健醫學會',
+        'url': 'https://www.pmr.org.tw/'
+      },
+      'identifier': [
+        {
+          '@type': 'PropertyValue',
+          'propertyID': '台灣復健醫學會會員編號',
+          'value': '1495'
+        },
+        {
+          '@type': 'PropertyValue',
+          'propertyID': '復健科專科醫師證書字號',
+          'value': '專字第1331號'
+        }
       ],
       
       // 專業證照 (Credentials)：GEO (AI 搜尋) 判斷可信度的鐵證
@@ -105,6 +119,11 @@ export default function DoctorsPage() {
           'name': '復健科專科醫師資格',
           'credentialCategory': '復健科專科醫師證書',
           'url': 'https://www.pmr.org.tw/associator/associator-all.asp?w/',
+          'identifier': {
+            '@type': 'PropertyValue',
+            'propertyID': '復健科專科醫師證書字號',
+            'value': '專字第1331號'
+          },
           'recognizedBy': {
             '@type': 'Organization',
             'name': '台灣復健醫學會'
@@ -145,17 +164,33 @@ export default function DoctorsPage() {
     },
   
     // 3. 頁面主要實體 (MainEntity)：將網頁焦點精確錨定在林醫師身上
-    // ✨ 修正：使用陣列雙重宣告，保留醫療專長 (Physician) 與職稱/所屬機構 (Person)
     'mainEntity': {
-      '@type': ['Person', 'Physician'],
+      '@type': 'Person',
       '@id': `${SITE_URL}/about/doctors/#dr-yichen`,
       'name': '林羿辰',
-      'jobTitle': '院長',
+      'jobTitle': '復健科專科醫師、宸新復健科診所院長',
       'image': `${SITE_URL}/images/doctor/c.webp`,
       'description': '台大醫學系畢業，具備復健科專科與骨鬆雙專科醫師資歷。專精超音波導引PRP注射與運動傷害治療。',
       'telephone': '+886-3-5647999',
       'priceRange': '$$',
       'url': `${SITE_URL}/about/doctors`,
+      'memberOf': {
+        '@type': 'Organization',
+        'name': '台灣復健醫學會',
+        'url': 'https://www.pmr.org.tw/'
+      },
+      'identifier': [
+        {
+          '@type': 'PropertyValue',
+          'propertyID': '台灣復健醫學會會員編號',
+          'value': '1495'
+        },
+        {
+          '@type': 'PropertyValue',
+          'propertyID': '復健科專科醫師證書字號',
+          'value': '專字第1331號'
+        }
+      ],
       
       // 專業技能分類：GEO 搜尋匹配 (AI 推薦關鍵字) - Physician 支援屬性
       'medicalSpecialty': [
@@ -281,11 +316,11 @@ export default function DoctorsPage() {
                              </h1>
                              {/* ✨ 補強 H2：強化專業形象與關鍵字權重 */}
                              <h2 className="text-xl text-slate-300 border-l-4 border-cyan-500 pl-4 mb-2">
-                               新竹宸新復健科診所院長：專業PRP注射、猛健樂與兒童骨齡
+                               復健科專科醫師・新竹宸新復健科診所院長
                              </h2>
                              <div className="flex flex-wrap gap-2 mt-3">
                                 <span className="text-xs bg-cyan-900/50 text-cyan-300 px-2 py-1 rounded border border-cyan-700/50">台大醫學系</span>
-                                <span className="text-xs bg-cyan-900/50 text-cyan-300 px-2 py-1 rounded border border-cyan-700/50">雙專科</span>
+                                <span className="text-xs bg-cyan-900/50 text-cyan-300 px-2 py-1 rounded border border-cyan-700/50">復健科專科醫師</span>
                                 <span className="text-xs bg-cyan-900/30 text-cyan-300 px-2 py-1 rounded border border-cyan-700/50">教練醫師</span>
                              </div>
                           </div>
@@ -294,8 +329,11 @@ export default function DoctorsPage() {
                              <p>
                                 林羿辰醫師畢業於<strong className="text-cyan-400 font-normal">國立台灣大學醫學系</strong>，曾任職於<strong className="text-cyan-400 font-normal">馬偕紀念醫院</strong>。
                              </p>
-                             <p>
+                              <p>
                                 具備<strong className="text-cyan-400 font-normal">復健專科</strong>與<strong className="text-cyan-400 font-normal">骨質疏鬆專科</strong>雙重專科，並持有<strong className="text-cyan-400 font-normal">美國運動學會 (ACE-CPT)</strong> 國際私人教練證照及<strong className="text-cyan-400 font-normal">中華民國網球協會教練</strong> 證照。
+                              </p>
+                             <p>
+                                復健科專科醫師證書字號：<strong className="text-cyan-400 font-normal">專字第1331號</strong>；台灣復健醫學會會員編號：<strong className="text-cyan-400 font-normal">1495</strong>。
                              </p>
                              <p>
                                 專長於<strong>超音波導引注射</strong>、<strong>增生療法</strong>、各類<strong>運動傷害</strong>及<strong>兒童生長發育</strong>評估。
@@ -323,7 +361,8 @@ export default function DoctorsPage() {
                                     </h3>
                                     <ul className="space-y-2 text-slate-300 text-base">
                                       <li className="flex items-start"><span className="text-cyan-500 mr-2 mt-1 text-xs">●</span>台大醫學系畢業</li>
-                                      <li className="flex items-start"><span className="text-cyan-500 mr-2 mt-1 text-xs">●</span>復健科專科醫師</li>
+                                      <li className="flex items-start"><span className="text-cyan-500 mr-2 mt-1 text-xs">●</span>復健科專科醫師（專字第1331號）</li>
+                                      <li className="flex items-start"><span className="text-cyan-500 mr-2 mt-1 text-xs">●</span>台灣復健醫學會會員（編號1495）</li>
                                       <li className="flex items-start"><span className="text-cyan-500 mr-2 mt-1 text-xs">●</span>ACE-CPT 美國私人教練</li>
                                       <li className="flex items-start"><span className="text-cyan-500 mr-2 mt-1 text-xs">●</span>中華民國網球協會教練</li>
                                     </ul>
@@ -459,6 +498,10 @@ export default function DoctorsPage() {
                 官方資格驗證
             </h3>
 
+            <p className="text-sm text-slate-300 text-center lg:text-left max-w-sm">
+              復健科專科醫師（專字第1331號），登錄於台灣復健醫學會會員名冊（會員編號1495）。開啟名冊後請搜尋「林羿辰」。
+            </p>
+
             <div className="flex flex-col sm:flex-row justify-center gap-4 w-full lg:w-auto">
                 <a 
                   href="https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%3D%3D" 
@@ -477,7 +520,7 @@ export default function DoctorsPage() {
                   className="flex items-center justify-center px-8 py-3 rounded-lg bg-slate-800 hover:bg-cyan-900/60 text-cyan-400 border border-slate-600 transition-all font-medium group min-w-[220px]"
                 >
                     <i className="fa-solid fa-user-doctor text-lg mr-3 group-hover:scale-110 transition-transform"></i>
-                    <span className="text-sm">復健醫學會查詢</span>
+                    <span className="text-sm">會員名冊查驗（搜尋林羿辰）</span>
                 </a>
 
                 <a 

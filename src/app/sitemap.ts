@@ -117,13 +117,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
 
   // 7. 診所設備 (Facilities)
-  const facilityRoutes = facilitiesData.map((f) => ({
-    url: `${SITE_URL}/about/clinic/${f.id}`,
-    // 根據 FacilityMetadata 介面，其實是有 lastModified 欄位的
-    lastModified: safeDate(f.lastModified),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }))
+  const facilityRoutes = facilitiesData
+    // 治療服務在 /about/clinic 下的網址是導覽分身；Sitemap 只收錄真正的設備頁，
+    // 治療正本由 treatmentRoutes 的 /treatments/{slug} 提供，避免 canonical 訊號互相衝突。
+    .filter((f) => !f.isTreatment)
+    .map((f) => ({
+      url: `${SITE_URL}/about/clinic/${f.id}`,
+      lastModified: safeDate(f.lastModified),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }))
 
   return [
     ...staticRoutes,

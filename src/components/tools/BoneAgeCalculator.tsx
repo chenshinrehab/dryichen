@@ -308,8 +308,11 @@ export default function BoneAgeCalculator() {
     },
     "featureList": "依據骨齡預測成年身高, 計算父母遺傳身高區間, 台灣兒童生長常模比對",
     "author": {
-        "@type": "Physician",
-        "name": "林羿辰醫師"
+        "@type": "Person",
+        "@id": "https://www.dryichen.com.tw/about/doctors#dr-yichen",
+        "name": "林羿辰醫師",
+        "url": "https://www.dryichen.com.tw/about/doctors",
+        "jobTitle": "復健科專科醫師、宸新復健科診所院長"
     },
     "description": "輸入骨齡、目前身高與父母身高，即可透過台灣兒童常模數據，精準計算遺傳身高區間與成年身高預測值。"
   };
