@@ -31,15 +31,15 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dryichen.com.t
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: '新竹復健科推薦-林羿辰醫師｜宸新復健科診所：專業PRP增生療法、震波、骨科復健、猛健樂、兒童骨齡',
+    default: '新竹骨科與復健科推薦｜宸新復健科診所・林羿辰醫師｜PRP、震波、運動傷害',
     template: '%s | 林羿辰醫師'
   },
-  description: '台大醫院林羿辰醫師官方網站。現任新竹宸新復健科診所院長，擁有健身教練證照的復健科醫師。專長：高解析超音波導引注射PRP、增生療法、震波治療、兒童骨齡評估與減重門診，提供全方位疼痛修復與物理治療方案。',
+  description: '新竹市東區宸新復健科診所，由骨科專科醫師與復健科專科醫師共同看診。林羿辰院長畢業於台大醫學系，提供運動傷害、超音波導引PRP、增生療法、震波治療、兒童骨齡與復健服務。',
   authors: [{ name: '林羿辰醫師', url: SITE_URL }],
   publisher: '宸新復健科診所-林羿辰醫師',
   keywords: [
     '林羿辰醫師', '林羿辰', '運動教練醫師', '新竹復健科醫師推薦',
-    '新竹復健科', '宸新復健科', 'PRP注射', '震波治療', '兒童骨齡', '減重門診',
+    '新竹復健科', '新竹骨科', '骨科專科醫師', '復健科專科醫師', '宸新復健科', 'PRP注射', '震波治療', '兒童骨齡', '減重門診',
     '新竹科學園區', '關埔重劃區',
     '新竹東區復健科', '新竹科學園區物理治療', '竹北增生療法', '光復路復健診所'
   ],
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: '林羿辰醫師-宸新復健科診所院長',
-    description: '台大醫師林羿辰，結合醫學與運動訓練，提供最專業的骨科復健與疼痛治療應用.',
-    type: 'profile',
+    title: '新竹骨科與復健科｜宸新復健科診所・林羿辰醫師',
+    description: '骨科專科與復健科專科醫師共同看診，提供骨骼肌肉疾病、運動傷害、PRP、震波與復健治療。',
+    type: 'website',
     url: SITE_URL,
     siteName: '林羿辰醫師',
     images: [
@@ -105,30 +105,23 @@ const medicalClinicSchema = {
   '@id': `${SITE_URL}/#webpage`,
   'url': SITE_URL,
   'name': '新竹復健科推薦-林羿辰醫師｜宸新復健科診所',
-  'description': '由台大醫師林羿辰院長親自看診，提供PRP注射、震波治療、一對一運動治療等服務。',
+  'description': '新竹市東區骨科與復健科診所，由骨科專科醫師及復健科專科醫師共同提供骨骼肌肉疾病、運動傷害、PRP、震波與復健服務。',
   
   // ✨ SEO 關鍵日期
   'datePublished': '2026-01-25T08:00:00+08:00',
-  'dateModified': '2026-04-23T16:00:00+08:00',
+  'dateModified': '2026-08-23T12:00:00+08:00',
   
   // 修正：將 publisher 移至 WebPage 下方才合法
-  'publisher': {
-    '@type': 'Organization',
-    'name': '宸新復健科診所',
-    'logo': {
-      '@type': 'ImageObject',
-      'url': `${SITE_URL}/images/logo.webp`
-    }
-  },
+  'publisher': { '@id': `${SITE_URL}/#medical-clinic` },
 
   // 主要實體指向診所
   'mainEntity': {
     '@type': 'MedicalClinic',
-    '@id': `${SITE_URL}/#clinic`,
+    '@id': `${SITE_URL}/#medical-clinic`,
     'name': '宸新復健科診所',
-    'alternateName': '林羿辰醫師診所',
+    'alternateName': ['新竹宸新復健科診所', 'Chenxin Rehabilitation Clinic'],
     // 修正：MedicalClinic 內部已移除無效的 publisher
-    'description': '由台大醫師林羿辰院長親自看診，提供PRP注射、震波治療、一對一運動治療等服務。',
+    'description': '新竹市東區骨科與復健科診所，由骨科專科醫師及復健科專科醫師共同提供骨骼肌肉疾病、運動傷害、PRP、震波治療與兒童早療評估。',
     'image': `${SITE_URL}/images/main/b.webp`,
     'logo': `${SITE_URL}/images/logo.webp`,
     'url': SITE_URL,
@@ -137,8 +130,8 @@ const medicalClinicSchema = {
     'address': {
       '@type': 'PostalAddress',
       'streetAddress': '光復路一段371號B1',
-      'addressLocality': '新竹市',
-      'addressRegion': '東區',
+      'addressLocality': '新竹市東區',
+      'addressRegion': '新竹市',
       'postalCode': '300',
       'addressCountry': 'TW',
     },
@@ -154,86 +147,39 @@ const medicalClinicSchema = {
       "https://youtube.com/@dryichen"
     ],
     'openingHoursSpecification': [
-      { '@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '09:00', 'closes': '21:30' },
-      { '@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '09:00', 'closes': '12:00' }
+      { '@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '08:00', 'closes': '12:00' },
+      { '@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '13:30', 'closes': '21:30' },
+      { '@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '08:00', 'closes': '12:00' },
+      { '@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '13:30', 'closes': '17:30' }
     ],
-    // 診所專業科別 (修正拼寫與 HTTPS)
+    // 診所同時有骨科專科醫師與復健科專科醫師；此處描述診所團隊，不套用到單一醫師。
     'medicalSpecialty': [
-      'https://schema.org/Physiotherapy',  
-      'https://schema.org/Pediatric'
+      'https://schema.org/Musculoskeletal',
+      'https://schema.org/Physiotherapy'
     ],
     'knowsAbout': [
-      'Orthopaedic', 
-      'Sports Medicine', 
-      'Pain Management',
-      'Physical Medicine and Rehabilitation'
+      '骨科專科門診',
+      '復健科專科門診',
+      '骨骼肌肉疾病',
+      '運動傷害',
+      '疼痛治療',
+      '兒童早療'
     ],
 
-    // ✨ 院長資訊
+    // 首頁只引用完整醫師實體，詳細資格集中在醫師介紹 ProfilePage。
     'employee': {
-      '@type': ['Person', 'Physician'], 
-      'name': '林羿辰',
-      'jobTitle': '院長',
+      '@type': 'Person',
+      '@id': `${SITE_URL}/about/doctors#dr-yichen`,
+      'name': '林羿辰醫師',
+      'alternateName': 'Yi-Chen Lin',
+      'jobTitle': '復健科專科醫師、宸新復健科診所院長',
       'image': `${SITE_URL}/images/main/a.webp`,
-      'gender': 'http://schema.org/Male',
       'url': `${SITE_URL}/about/doctors`,
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': '光復路一段371號B1',
-        'addressLocality': '新竹市',
-        'addressRegion': '東區',
-        'postalCode': '300',
-        'addressCountry': 'TW',
-      },
-      'alumniOf': { 
-        '@type': 'EducationalOrganization', 
-        'name': '國立台灣大學醫學系' 
-      },
-      'medicalSpecialty': [
-        'https://schema.org/Physiotherapy',  
-        'https://schema.org/Pediatric'
-      ],
       'knowsAbout': [
         'Physical Medicine and Rehabilitation',
         'Sports Medicine',
         'Prolotherapy',
         'PRP Injection'
-      ],
-      'sameAs': [
-        'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-        'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
-      ],
-      'hasCredential': [
-        {
-          '@type': 'EducationalOccupationalCredential',
-          'name': '醫事人員執業資格',
-          'credentialCategory': '醫師證書',
-          'url': 'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-          'recognizedBy': {
-            '@type': 'Organization',
-            'name': '中華民國衛生福利部'
-          }
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          'name': '復健科專科醫師資格',
-          'credentialCategory': '復健科專科醫師證書',
-          'url': 'https://www.pmr.org.tw/associator/associator-all.asp?w/',
-          'recognizedBy': {
-            '@type': 'Organization',
-            'name': '台灣復健醫學會'
-          }
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          'name': '骨質疏鬆症學會專科醫師資格',
-          'credentialCategory': '骨質疏鬆症學會專科醫師證書',
-          'url': 'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a=',
-          'recognizedBy': {
-            '@type': 'Organization',
-            'name': '中華民國骨質疏鬆症學會'
-          }
-        }
       ]
     },
 
@@ -423,7 +369,7 @@ export default function Home() {
                           </Link>
                         </h1>
 
-                        <p className="text-2xl text-slate-300 mb-6 font-medium">運動教練醫師 | 骨科復健專家</p>
+                        <p className="text-2xl text-slate-300 mb-6 font-medium">運動教練醫師 | 骨骼肌肉復健專家</p>
                         <h2 className="text-2xl md:text-3xl text-cyan-400 font-medium mb-8 border-l-4 border-cyan-500 pl-4 flex flex-wrap items-center gap-2">
                           新竹增生療法專家 <span className="text-xl md:text-2xl text-slate-400 font-normal">| 兒童早療評估</span>
                         </h2>
@@ -448,6 +394,16 @@ export default function Home() {
                                 <li className="flex items-start"><span className="text-cyan-500 mr-2">▹</span>台灣增生療法醫學會 (TAPRM) 會員</li>
                                 <li className="flex items-start"><span className="text-cyan-500 mr-2">▹</span>台灣大學網球校隊</li>
                              </ul>
+                          </div>
+                        </div>
+                        <div className="mt-7 rounded-xl border border-cyan-500/30 bg-cyan-950/25 p-5">
+                          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400">學術研究與媒體專訪</p>
+                          <p className="mt-2 text-sm leading-6 text-slate-300">
+                            林羿辰醫師具國際醫學期刊研究發表經歷，並受《康健雜誌》邀請擔任運動傷害、核心訓練與中高齡運動議題諮詢專家。
+                          </p>
+                          <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                            <span className="rounded-full border border-cyan-500/30 bg-slate-900/60 px-3 py-1.5 text-cyan-300">PubMed 收錄論文</span>
+                            <span className="rounded-full border border-amber-400/30 bg-slate-900/60 px-3 py-1.5 text-amber-300">康健雜誌 3 篇專家採訪</span>
                           </div>
                         </div>
                         <div className="mt-8 pt-6 border-t border-slate-700/50">
@@ -501,6 +457,9 @@ export default function Home() {
                                     查看設備介紹 <FaArrowRight className="text-xs ml-1" />
                                 </Link>
                             </h3>
+                            <p className="text-base leading-7 text-slate-300">
+                              診所由<strong className="font-semibold text-cyan-300">骨科專科醫師</strong>與<strong className="font-semibold text-cyan-300">復健科專科醫師</strong>共同看診，依骨骼、關節、肌腱韌帶與功能恢復需求安排合適評估與治療。
+                            </p>
                             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 border-b border-slate-700 pb-6">
                                <div className="flex items-center gap-2">
                                   <div className="flex text-yellow-400 text-sm gap-0.5">

@@ -17,11 +17,11 @@ const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`
 // ==========================================
 export const metadata: Metadata = { 
   // 修正：僅提供標題，讓 layout.tsx 的模板加上「 | 新竹宸新復健科」避免重複
-  title: '林羿辰醫師介紹 - 台大雙專科院長 | 新竹復健科/骨科/運動傷害推薦 | 新竹宸新復健科',
+  title: '林羿辰醫師介紹｜台大醫學系、復健專科、研究論文與媒體採訪｜新竹宸新復健科',
   description: '新竹復健科推薦林羿辰醫師。台大醫學系畢業，具備復健專科與骨質疏鬆專科雙資格。專精超音波導引PRP注射、增生療法、兒童骨齡評估與各類運動傷害治療，是您值得信賴的骨科復健專家。',
   authors: [{ name: '林羿辰醫師', url: SITE_URL }],
   publisher: '宸新復健科診所',
-  keywords: ['林羿辰', '新竹復健科醫師', '台大醫師', '新竹骨科推薦', '運動醫學', 'PRP注射', '增生療法', '超音波導引', '兒童骨齡'],
+  keywords: ['林羿辰', '林羿辰醫師', 'Yi-Chen Lin', '新竹復健科醫師', '台大醫師', '運動醫學', 'PRP注射', '增生療法', 'PubMed論文', '康健雜誌採訪'],
   alternates: {
     canonical: CANONICAL_URL,
   },
@@ -55,20 +55,21 @@ export default function DoctorsPage() {
 
   const jsonLdPhysicianPage = {
     '@context': 'https://schema.org',
-    // 核心類型：標註這是一個專業的醫療網頁
-    '@type': 'MedicalWebPage',
+    // Google 支援的個人介紹頁類型，主要實體為林羿辰醫師。
+    '@type': 'ProfilePage',
     '@id': `${currentUrl}#webpage`,
     'url': currentUrl,
     'name': '林羿辰 醫師介紹 | 宸新復健科診所院長',
     'description': '新竹宸新復健科院長林羿辰醫師，台大雙專科背景，專精復健醫學、骨質疏鬆症、超音波導引 PRP 注射與各種運動傷害精準治療。',
-    'datePublished': '2026-01-25',
+    'dateCreated': '2026-01-25',
     'dateModified': '2026-08-23',
     
     // 1. 作者區塊 (Author)：醫療 SEO 的權威核心
     'author': {
       '@type': 'Person',
-      '@id': `${SITE_URL}/about/doctors/#dr-yichen`,
+      '@id': `${SITE_URL}/about/doctors#dr-yichen`,
       'name': '林羿辰醫師',
+      'alternateName': ['林羿辰', 'Yi-Chen Lin'],
       'jobTitle': '復健科專科醫師、宸新復健科診所院長',
       'url': `${SITE_URL}/about/doctors`,
       'image': `${SITE_URL}/images/main/a.webp`,
@@ -144,35 +145,18 @@ export default function DoctorsPage() {
   
     // 2. 發佈者區塊 (Publisher)：標註為正式醫療機構
     // ✨ 修正：使用更精準的醫學診所類型（MedicalClinic）並補強聯繫資訊
-    'publisher': {
-      '@type': 'MedicalClinic',
-      'name': '宸新復健科診所',
-      'url': SITE_URL,
-      'logo': {
-        '@type': 'ImageObject',
-        'url': `${SITE_URL}/logo.webp`
-      },
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': '光復路一段371號B1',
-        'addressLocality': '新竹市',
-        'addressRegion': '東區',
-        'postalCode': '300',
-        'telephone': '+886-3-5647999',
-        'addressCountry': 'TW'
-      }
-    },
+    'publisher': { '@id': `${SITE_URL}/#medical-clinic` },
   
     // 3. 頁面主要實體 (MainEntity)：將網頁焦點精確錨定在林醫師身上
     'mainEntity': {
       '@type': 'Person',
-      '@id': `${SITE_URL}/about/doctors/#dr-yichen`,
-      'name': '林羿辰',
+      '@id': `${SITE_URL}/about/doctors#dr-yichen`,
+      'name': '林羿辰醫師',
+      'alternateName': ['林羿辰', 'Yi-Chen Lin'],
       'jobTitle': '復健科專科醫師、宸新復健科診所院長',
       'image': `${SITE_URL}/images/doctor/c.webp`,
       'description': '台大醫學系畢業，具備復健科專科與骨鬆雙專科醫師資歷。專精超音波導引PRP注射與運動傷害治療。',
       'telephone': '+886-3-5647999',
-      'priceRange': '$$',
       'url': `${SITE_URL}/about/doctors`,
       'memberOf': {
         '@type': 'Organization',
@@ -192,11 +176,15 @@ export default function DoctorsPage() {
         }
       ],
       
-      // 專業技能分類：GEO 搜尋匹配 (AI 推薦關鍵字) - Physician 支援屬性
-      'medicalSpecialty': [
-        { '@type': 'MedicalSpecialty', 'name': 'Physical Medicine and Rehabilitation' },
-        { '@type': 'MedicalSpecialty', 'name': 'Sports Medicine' },
-        { '@type': 'MedicalSpecialty', 'name': 'Orthopedics' }
+      // 林醫師個人維持實際資格；診所團隊的骨科專科另標示在 MedicalClinic。
+      'knowsAbout': [
+        'Physical Medicine and Rehabilitation',
+        'Musculoskeletal Rehabilitation',
+        'Sports Medicine',
+        'Ultrasound-guided Injection',
+        'Prolotherapy',
+        'PRP Injection',
+        'Osteoporosis'
       ],
   
       // 在地服務地點
@@ -210,28 +198,82 @@ export default function DoctorsPage() {
       },
       
       // 醫師隸屬診所 (Person 支援屬性)
-      'worksFor': {
-        '@type': 'MedicalClinic',
-        'name': '宸新復健科診所',
-        'url': SITE_URL,
-        'telephone': '+886-3-5647999',
-        'address': {
-          '@type': 'PostalAddress',
-          'streetAddress': '光復路一段371號B1',
-          'addressLocality': '新竹市',
-          'addressRegion': '東區',
-          'postalCode': '300',
-          'addressCountry': 'TW'
-        }
-      },
-  
-      // 地理座標：強化 Google Map 關聯與 Local SEO
-      'geo': {
-        '@type': 'GeoCoordinates',
-        'latitude': '24.7833314', 
-        'longitude': '121.0170937'
-      }
+      'worksFor': { '@id': `${SITE_URL}/#medical-clinic` },
+      'sameAs': [
+        'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D'
+      ]
     }
+  }
+
+  const jsonLdScholarlyArticle = {
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    '@id': 'https://doi.org/10.1097/MD.0000000000023612',
+    headline: 'Greenstick fracture of the ulnar shaft following physical therapy in an adult: A case report',
+    datePublished: '2020-12-11',
+    author: [
+      { '@id': `${SITE_URL}/about/doctors#dr-yichen` },
+      { '@type': 'Person', name: 'Wei-Te Wang' },
+    ],
+    isPartOf: {
+      '@type': 'Periodical',
+      name: 'Medicine (Baltimore)',
+    },
+    volumeNumber: '99',
+    issueNumber: '50',
+    pagination: 'e23612',
+    identifier: [
+      { '@type': 'PropertyValue', propertyID: 'PMID', value: '33327331' },
+      { '@type': 'PropertyValue', propertyID: 'PMCID', value: 'PMC7738091' },
+      { '@type': 'PropertyValue', propertyID: 'DOI', value: '10.1097/MD.0000000000023612' },
+    ],
+    sameAs: [
+      'https://pubmed.ncbi.nlm.nih.gov/33327331/',
+      'https://doi.org/10.1097/MD.0000000000023612',
+    ],
+  }
+
+  const mediaCoverage = [
+    {
+      headline: '誰說老了不能打籃球？63歲阿嬤找回青春動力！換3種打法，中高齡也能熱血投籃',
+      url: 'https://www.commonhealth.com.tw/article/94441',
+      datePublished: '2026-08-20',
+      topic: '中高齡籃球、運動風險與安全調整',
+      isAccessibleForFree: true,
+    },
+    {
+      headline: '彎腰就閃到腰？3動作重建天然護腰力，喚醒核心肌群',
+      url: 'https://www.commonhealth.com.tw/article/94153',
+      datePublished: '2026-06-30',
+      topic: '下背痛、核心穩定與運動處方',
+      isAccessibleForFree: false,
+    },
+    {
+      headline: '蝴蝶袖晃不停，不敢穿無袖？復健科醫師教3招改善，提升手臂肌力、肩膀更穩',
+      url: 'https://www.commonhealth.com.tw/article/94316',
+      datePublished: '2026-07-31',
+      topic: '手臂肌力、姿勢與肩關節穩定',
+      isAccessibleForFree: false,
+    },
+  ]
+
+  const jsonLdMediaCoverage = {
+    '@context': 'https://schema.org',
+    '@graph': mediaCoverage.map((article) => ({
+      '@type': 'Article',
+      '@id': article.url,
+      headline: article.headline,
+      url: article.url,
+      datePublished: article.datePublished,
+      publisher: {
+        '@type': 'Organization',
+        name: '康健雜誌',
+        url: 'https://www.commonhealth.com.tw/',
+      },
+      contributor: { '@id': `${SITE_URL}/about/doctors#dr-yichen` },
+      mentions: { '@id': `${SITE_URL}/about/doctors#dr-yichen` },
+      isAccessibleForFree: article.isAccessibleForFree,
+    })),
   }
   // ✨ 新增 FAQ 的 JSON-LD 結構化資料，大幅提升 Google SGE 與 AI 抓取機率
   const jsonLdFAQPage = {
@@ -269,6 +311,8 @@ export default function DoctorsPage() {
     <>
       <JsonLd data={jsonLdBreadcrumb} />
       <JsonLd data={jsonLdPhysicianPage} />
+      <JsonLd data={jsonLdScholarlyArticle} />
+      <JsonLd data={jsonLdMediaCoverage} />
       <JsonLd data={jsonLdFAQPage} />
       
       {/* ✨ 2. 放置動畫觸發器 */}
@@ -540,23 +584,65 @@ export default function DoctorsPage() {
           
           {/* 區塊 2：學術發表與研究 */}
           <section className="mt-8 animate-on-scroll delay-400">
-            <div className="bg-slate-800/60 backdrop-blur border border-slate-700 rounded-2xl px-8 py-4 shadow-xl">
-                <h3 className="text-2xl font-bold text-white flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div className="flex items-center">
-                        <i className="fa-solid fa-book-medical text-cyan-400 mr-3"></i> 
-                        學術發表與研究
-                    </div>
-                    
-                    <a 
-                      href="https://pubmed.ncbi.nlm.nih.gov/33327331/" 
-                      target="_blank" 
-                      rel="noopener" 
-                      className="inline-flex items-center px-6 py-2.5 bg-slate-800 hover:bg-cyan-900/60 text-cyan-400 rounded-lg text-sm border border-slate-600 transition-all font-medium group whitespace-nowrap ml-0 md:ml-6"
-                    >
-                        <i className="fa-solid fa-up-right-from-square mr-2 group-hover:scale-110"></i> 
-                        前往 PubMed 檢視論文
-                    </a>
+            <div className="bg-slate-800/60 backdrop-blur border border-slate-700 rounded-2xl p-6 md:p-8 shadow-xl">
+              <h2 className="text-2xl font-bold text-white flex items-center">
+                <i className="fa-solid fa-book-medical text-cyan-400 mr-3"></i>
+                學術論文發表
+              </h2>
+              <article className="mt-6 rounded-xl border border-cyan-500/30 bg-slate-900/50 p-5 md:p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400">PubMed indexed research</p>
+                <h3 className="mt-3 text-xl font-bold leading-relaxed text-white">
+                  Greenstick fracture of the ulnar shaft following physical therapy in an adult: A case report
                 </h3>
+                <p className="mt-3 leading-7 text-slate-300">
+                  <strong className="text-cyan-300">Lin YC</strong>, Wang WT. <em>Medicine (Baltimore)</em>. 2020;99(50):e23612.
+                </p>
+                <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-3">
+                  <div className="rounded-lg bg-slate-800/80 p-3"><dt className="text-slate-500">PMID</dt><dd className="mt-1 font-semibold text-slate-200">33327331</dd></div>
+                  <div className="rounded-lg bg-slate-800/80 p-3"><dt className="text-slate-500">PMCID</dt><dd className="mt-1 font-semibold text-slate-200">PMC7738091</dd></div>
+                  <div className="rounded-lg bg-slate-800/80 p-3"><dt className="text-slate-500">DOI</dt><dd className="mt-1 break-all font-semibold text-slate-200">10.1097/MD.0000000000023612</dd></div>
+                </dl>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/33327331/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2.5 text-sm font-bold text-cyan-300 hover:bg-cyan-500/20">
+                    PubMed 論文資料 <i className="fa-solid fa-up-right-from-square ml-2 text-xs"></i>
+                  </a>
+                  <a href="https://doi.org/10.1097/MD.0000000000023612" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2.5 text-sm font-bold text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300">
+                    DOI 永久連結 <i className="fa-solid fa-up-right-from-square ml-2 text-xs"></i>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section className="mt-8 animate-on-scroll delay-400">
+            <div className="rounded-2xl border border-slate-700 bg-slate-800/60 p-6 shadow-xl backdrop-blur md:p-8">
+              <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold text-white"><i className="fa-regular fa-newspaper mr-3 text-amber-300"></i>媒體採訪與專家諮詢</h2>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">受《康健雜誌》採訪，針對運動傷害、核心訓練及中高齡運動提供復健醫學觀點。</p>
+                </div>
+                <span className="text-xs font-semibold text-amber-300">第三方媒體公開資料</span>
+              </div>
+              <div className="mt-6 grid gap-5 lg:grid-cols-3">
+                {mediaCoverage.map((article) => (
+                  <article key={article.url} className="flex h-full flex-col rounded-xl border border-slate-700 bg-slate-900/55 p-5 hover:border-amber-400/40">
+                    <div className="flex items-center justify-between gap-3 text-xs">
+                      <span className="font-bold text-amber-300">康健雜誌</span>
+                      <span className="text-slate-500">{article.datePublished}</span>
+                    </div>
+                    <h3 className="mt-3 text-lg font-bold leading-7 text-white">{article.headline}</h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-400">採訪主題：{article.topic}</p>
+                    <div className="mt-auto pt-5">
+                      <span className={`mr-3 rounded-full px-2.5 py-1 text-[11px] font-bold ${article.isAccessibleForFree ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-700 text-slate-300'}`}>
+                        {article.isAccessibleForFree ? '免費全文' : '訂戶內容'}
+                      </span>
+                      <a href={article.url} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-cyan-300 hover:text-cyan-200">
+                        閱讀採訪 <i className="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </section>
 

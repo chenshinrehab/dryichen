@@ -672,6 +672,12 @@ export const sportsInjuriesData = [
     description: '籃球運動常見的急停、跳躍所導致的傷害解析。',
     image: '/images/sportinjury/2.webp',
     injuries: [
+      {
+        slug: 'middle-aged-basketball-safety-guide',
+        title: '40歲後還能打籃球嗎？中高齡安全打法、風險評估與防傷指南',
+        description: '林羿辰醫師接受《康健雜誌》採訪後，由診所重新整理的中高齡籃球衛教：從體能與骨質風險、三種友善打法，到暖身、護具與肌力準備。',
+        image: '/images/news/article/basketball-injury-analysis.webp',
+      },
                   {
         slug: 'basketball-position-injuries',
         title: '籃球傷害地圖：從 1 號位到 5 號位，你的位置決定了受傷風險？',

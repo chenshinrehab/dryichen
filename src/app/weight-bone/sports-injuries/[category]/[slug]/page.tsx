@@ -128,7 +128,7 @@ export default async function SportsInjuryDetailPage({ params }: PageProps) {
     ...(isAnnouncement ? { 'articleSection': article.category } : {}),
     'keywords': article.keywords,
     'inLanguage': 'zh-TW',
-    'datePublished': '2026-01-25',
+    'datePublished': article.date,
     'dateModified': article.lastModified || article.date || '2026-02-25',
 
     // 醫療 E-E-A-T 專業標記

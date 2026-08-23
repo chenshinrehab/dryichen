@@ -28,12 +28,12 @@ export const metadata: Metadata = {
   manifest: '/manifest.json', // 🌟 新增：由 Next.js 自動生成 <link rel="manifest" href="/manifest.json" />
   title: {
     // 當子頁面沒有設定 title 時顯示的預設標題
-    default: '新竹宸新復健科診所 - 骨科/復健/兒童早療推薦 | 林羿辰醫師',
+    default: '新竹骨科與復健科推薦｜宸新復健科診所・林羿辰醫師',
     // 子頁面標題的模板：%s 會被子頁面的 title 取代
     // 重要：請確保所有子頁面 page.tsx 內的 title 不要再包含「 | 新竹宸新復健科」
     template: '%s'
   },
-  description: '新竹推薦復健科，由台大醫師林羿辰院長親自看診。提供高解析超音波導引PRP注射、聚焦式震波治療、徒手物理治療與兒童骨齡生長評補。',
+  description: '新竹市東區宸新復健科診所，由骨科專科醫師與復健科專科醫師共同看診，提供骨骼肌肉疾病、運動傷害、超音波導引PRP、震波治療、復健與兒童早療。',
   keywords: ['新竹復健科', '新竹骨科', '林羿辰醫師', 'PRP注射', '震波治療', '兒童早療', '新竹物理治療', '竹科復健推薦'],
   
   verification: {
@@ -58,8 +58,8 @@ export const metadata: Metadata = {
     locale: 'zh_TW',
     url: SITE_URL,
     siteName: '新竹宸新復健科診所',
-    title: '新竹宸新復健科診所 - 骨科/復健/兒童早療推薦',
-    description: '新竹推薦復健科，由台大醫師林羿辰院長親自看診。提供高解析超音波導引PRP注射、聚焦式震波治療與兒童早療評估。',
+    title: '新竹骨科與復健科推薦｜宸新復健科診所',
+    description: '骨科專科醫師與復健科專科醫師共同看診，提供骨骼肌肉疾病、運動傷害、PRP、震波、復健與兒童早療。',
     images: [
       {
         url: `${SITE_URL}/images/og-default.jpg`,
@@ -104,25 +104,34 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
-    name: '新竹宸新復健科診所',
-    alternateName: 'Chenxin Rehabilitation Clinic',
+    '@id': `${SITE_URL}/#medical-clinic`,
+    name: '宸新復健科診所',
+    alternateName: ['新竹宸新復健科診所', 'Chenxin Rehabilitation Clinic'],
     url: SITE_URL,
-    logo: `${SITE_URL}/favicon.ico`,
+    logo: `${SITE_URL}/images/logo.webp`,
     image: `${SITE_URL}/images/og-default.jpg`,
-    description: '新竹推薦復健科，提供專業 PRP、震波治療與兒童早療評估。',
+    description: '新竹市東區骨科與復健科診所，由骨科專科醫師及復健科專科醫師共同提供骨骼肌肉疾病、運動傷害、PRP、震波治療與兒童早療評估。',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: '新竹市', 
-      addressRegion: 'TW',
+      addressLocality: '新竹市東區',
+      addressRegion: '新竹市',
       postalCode: '300',
-      streetAddress: '東區光復路一段371號B1',
+      streetAddress: '光復路一段371號B1',
+      addressCountry: 'TW',
     },
     telephone: '+886-3-564-7999', 
     priceRange: '$$',
-    openingHours: [
-      'Mo,Tu,We,Th,Fr 08:00-21:00',
-      'Sa 08:00-18:00'
-    ], 
+    openingHoursSpecification: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '12:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '13:30', closes: '21:30' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '12:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '13:30', closes: '17:30' },
+    ],
+    medicalSpecialty: [
+      'https://schema.org/Musculoskeletal',
+      'https://schema.org/Physiotherapy',
+    ],
+    knowsAbout: ['骨科專科門診', '復健科專科門診', '骨骼肌肉疾病', '運動傷害', '兒童早療'],
     geo: {
       '@type': 'GeoCoordinates',
       latitude: '24.7833314', 
