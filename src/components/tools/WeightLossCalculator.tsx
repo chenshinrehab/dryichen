@@ -103,7 +103,7 @@ export default function WeightLossCalculator() {
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
     "featureList": "BMI計算, 基礎代謝率BMR分析, 體脂肪判讀, 理想體重建議",
-    "author": { "@type": "Physician", "name": "林羿辰醫師" },
+    "author": { "@type": "Person", "@id": "https://www.dryichen.com.tw/about/doctors#dr-yichen", "name": "林羿辰醫師", "url": "https://www.dryichen.com.tw/about/doctors", "jobTitle": "復健科專科醫師、宸新復健科診所院長" },
     "description": "輸入身高、體重與年齡，醫師幫您快速計算 BMI 指數、基礎代謝率 (BMR) 並評估肥胖風險。"
   };
   // ===================================

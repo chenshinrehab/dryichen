@@ -104,7 +104,6 @@ const jsonLdData = {
     // 建立實體關聯，讓 Google 確認醫師的真實權威性
     'sameAs': [
       'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-      'https://www.pmr.org.tw/associator/associator-all.asp?w/',
       'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
     ],
     // 醫師證照：GEO 判定「醫療事實」的重要依據
@@ -175,7 +174,6 @@ const jsonLdData = {
     ],
     'sameAs': [
       'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-      'https://www.pmr.org.tw/associator/associator-all.asp?w/',
       'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
     ],
     'hasCredential': [

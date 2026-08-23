@@ -33,9 +33,11 @@ export default function GrowthAnalysisPage() {
         "name": "兒童生長曲線評估儀 - 身高體重百分位計算",
         "description": "線上計算兒童生長百分位，評估發育落點是否符合台灣常模標準。",
         "author": {
-          "@type": "Physician",
+          "@type": "Person",
+          "@id": "https://www.dryichen.com.tw/about/doctors#dr-yichen",
           "name": "林羿辰醫師",
-          "url": "https://www.dryichen.com.tw/",
+          "url": "https://www.dryichen.com.tw/about/doctors",
+          "jobTitle": "復健科專科醫師、宸新復健科診所院長",
           "affiliation": {
             "@type": "MedicalOrganization",
             "name": "新竹宸新復健科診所",

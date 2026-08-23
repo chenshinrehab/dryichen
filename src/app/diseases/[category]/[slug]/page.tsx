@@ -226,7 +226,6 @@ export default async function DiseaseDetailPage({ params }: PageProps) {
       // 醫師實體唯一性識別連結 (SameAs)
       sameAs: [
         'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-        'https://www.pmr.org.tw/associator/associator-all.asp?w/',
         'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
       ],
       // 專業證照 (Credentials)
@@ -280,7 +279,6 @@ export default async function DiseaseDetailPage({ params }: PageProps) {
       },
       sameAs: [
         'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-        'https://www.pmr.org.tw/associator/associator-all.asp?w/',
         'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
       ],
       // 專業證照 (Credentials)

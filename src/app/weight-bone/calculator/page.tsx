@@ -33,9 +33,11 @@ export default function CalculatorPage() {
         "name": "骨齡與遺傳身高預測計算機",
         "description": "提供家長線上計算兒童骨齡對應之成年身高預測，並評估生長發育落點。",
         "author": {
-          "@type": "Physician",
+          "@type": "Person",
+          "@id": "https://www.dryichen.com.tw/about/doctors#dr-yichen",
           "name": "林羿辰醫師",
-          "url": "https://www.dryichen.com.tw/",
+          "url": "https://www.dryichen.com.tw/about/doctors",
+          "jobTitle": "復健科專科醫師、宸新復健科診所院長",
           "affiliation": {
             "@type": "MedicalOrganization",
             "name": "新竹宸新復健科診所",

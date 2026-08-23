@@ -23,6 +23,12 @@ interface PageProps {
   params: Promise<{ category: string; slug: string }>
 }
 
+export async function generateStaticParams() {
+  return sportsInjuriesData.flatMap((group) =>
+    group.injuries.map((injury) => ({ category: group.category, slug: injury.slug }))
+  )
+}
+
 /* ==========================================================================
    1. 動態 Meta 強化 (精確宣告分身 Canonical 關係)
    ========================================================================== */
@@ -61,8 +67,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     other: {
       'geo.position': '24.783331;121.017094',
-      'geo.region': 'TW-Hsinchu',
-      'geo.placename': 'Zhubei',
+      'geo.region': 'TW-HCH',
+      'geo.placename': '新竹市東區',
     },
   }
 }
@@ -75,7 +81,8 @@ export default async function SportsInjuryDetailPage({ params }: PageProps) {
   const categoryData = sportsInjuriesData.find(c => c.category === category)
   const article = cachedGetNewsById(slug)
 
-  if (!categoryData || !article) {
+  const belongsToCategory = categoryData?.injuries.some(injury => injury.slug === slug)
+  if (!categoryData || !article || !belongsToCategory) {
     notFound()
   }
 
@@ -158,7 +165,6 @@ export default async function SportsInjuryDetailPage({ params }: PageProps) {
       },
       'sameAs': [
         'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-        'https://www.pmr.org.tw/associator/associator-all.asp?w/',
         'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
       ],
       'hasCredential': [
@@ -234,7 +240,6 @@ export default async function SportsInjuryDetailPage({ params }: PageProps) {
         'url': `${SITE_URL}/about/doctors`,
         'sameAs': [
           'https://ma.mohw.gov.tw/Accessibility/DOCSearch/DOCBasicData?DOC_SEQ=2bJQOvvE5EX3U6eK7eSvhw%253D%253D',
-          'https://www.pmr.org.tw/associator/associator-all.asp?w/',
           'https://www.toa1997.org.tw/orthopedist/?n=%E6%9E%97%E7%BE%BF%E8%BE%B0&h=&c=&a='
         ],
         'hasCredential': [
@@ -429,6 +434,16 @@ export default async function SportsInjuryDetailPage({ params }: PageProps) {
                     </div>
                   </div>
                 </header>
+
+                <aside className="mb-8 rounded-xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 text-sm leading-relaxed text-amber-50" aria-label="文章版本說明">
+                  <p className="font-bold text-amber-300">運動傷害分類閱讀分身</p>
+                  <p className="mt-1">
+                    本頁方便依運動傷害主題瀏覽；文章的正式主要網址與後續更新以衛教文章專區為準。{' '}
+                    <Link href={`/about/news/${slug}`} className="font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200">
+                      前往原始主要文章
+                    </Link>
+                  </p>
+                </aside>
 
                 <div className="article-content text-slate-300 leading-relaxed text-lg pb-6">
                   <div dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
